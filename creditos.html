@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Créditos fotográficos · 1451</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" />
+  <link rel="stylesheet" href="styles.css?v=20261129" />
+</head>
+<body class="page-credits">
+  <a class="credits-back" href="index.html">← Volver</a>
+  <main class="credits-main">
+    <h1>Créditos fotográficos</h1>
+    <p>Fotografías bajo licencias Creative Commons y dominio público, vía <a href="https://openverse.org" target="_blank" rel="noopener">Openverse</a>. Gracias a sus autores.</p>
+    <ul class="credits-list" data-credits><li>Cargando créditos…</li></ul>
+  </main>
+  <script>
+    (function () {
+      var list = document.querySelector("[data-credits]");
+      function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+      fetch("assets/credits.json").then(function (r) { return r.json(); }).then(function (c) {
+        list.innerHTML = Object.keys(c).map(function (k) {
+          var x = c[k];
+          var who = x.creator_url ? '<a href="' + esc(x.creator_url) + '" target="_blank" rel="noopener">' + esc(x.creator) + "</a>" : esc(x.creator || "Autor desconocido");
+          return "<li><strong>" + esc(x.title) + "</strong> — " + who + " (" + esc(x.source) + ") · " +
+            '<a href="' + esc(x.license_url) + '" target="_blank" rel="noopener">' + esc(String(x.license).toUpperCase()) + " " + esc(x.license_version || "") + "</a> · " +
+            '<a href="' + esc(x.foreign_landing_url) + '" target="_blank" rel="noopener">Original ↗</a></li>';
+        }).join("");
+      }).catch(function () { list.innerHTML = "<li>Abre la web desde un servidor para ver los créditos (assets/credits.json).</li>"; });
+    })();
+  </script>
+</body>
+</html>

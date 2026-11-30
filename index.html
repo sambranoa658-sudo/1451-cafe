@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>1451 · Tostaduría de café de especialidad</title>
+  <meta name="description" content="Tostaduría 1451. Tostamos café de especialidad desde 2011: quince orígenes de Centroamérica, Sudamérica y Etiopía, para tu casa o tu cafetería." />
+  <meta name="theme-color" content="#123a2c" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" />
+
+  <link rel="preload" as="image" href="assets/img/hero.webp" fetchpriority="high" />
+  <link rel="stylesheet" href="styles.css?v=20261129" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- ============ SVG sprite: logo + patrones de origen ============ -->
+  <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <symbol id="logo" viewBox="326 266 272 690">
+        <path d="M334 290 L370 274 H408 V513 H363 V327 L334 338 Z" />
+        <path d="M507 274 H555 L487 426 H529 V369 H571 V426 H590 V467 H571 V502 H529 V467 H437 V428 Z" />
+        <path d="M340 587 H468 V630 H385 V672 C395 664 405 661 415 661 C455 661 474 690 474 735 V760 C474 805 448 828 405 828 C362 828 337 801 334 757 H380 C382 772 391 784 405 784 C421 784 430 773 430 755 V737 C430 716 421 705 405 705 C392 705 384 712 381 723 H340 Z" />
+        <path d="M497 557 L533 541 H571 V780 H526 V594 L497 605 Z" />
+        <rect x="355" y="927" width="214" height="21" />
+      </symbol>
+
+      <!-- Patrones: uno por origen, inspirados en las etiquetas del catálogo -->
+      <pattern id="p-guatemala" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="40" height="40" fill="#fff"/><path d="M0 6h40M0 14h40M26 20v20M34 20v20" stroke="#111" stroke-width="4"/>
+      </pattern>
+      <pattern id="p-nicaragua" width="60" height="24" patternUnits="userSpaceOnUse">
+        <rect width="60" height="24" fill="#fff"/><path d="M0 6c15 0 15 12 30 12s15-12 30-12M0 14c15 0 15 12 30 12s15-12 30-12M0 -2c15 0 15 12 30 12s15-12 30-12" fill="none" stroke="#111" stroke-width="2.2"/>
+      </pattern>
+      <pattern id="p-honduras" width="10" height="120" patternUnits="userSpaceOnUse">
+        <rect width="10" height="120" fill="#fff"/><path d="M5 0c-6 30 6 60 0 120" fill="none" stroke="#111" stroke-width="1.6"/>
+      </pattern>
+      <pattern id="p-costarica" width="70" height="70" patternUnits="userSpaceOnUse">
+        <rect width="70" height="70" fill="#fff"/><path d="M8 0c-6 18 14 22 6 40s-16 20-6 30M30 0c10 16-8 24 4 38s18 14 10 32M52 0c-4 12 14 20 6 34s-12 22 0 36" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round"/>
+      </pattern>
+      <pattern id="p-huila" width="48" height="42" patternUnits="userSpaceOnUse">
+        <rect width="48" height="42" fill="#fff"/><path d="M0 21L12 0h24l12 21-12 21H12z" fill="none" stroke="#111" stroke-width="2.4"/><circle cx="24" cy="21" r="12" fill="none" stroke="#111" stroke-width="2.4"/>
+      </pattern>
+      <pattern id="p-arabica" width="16" height="44" patternUnits="userSpaceOnUse">
+        <rect width="16" height="44" fill="#fff"/><rect x="4" y="2" width="7" height="22" rx="3.5" fill="#111"/><rect x="4" y="30" width="7" height="9" rx="3.5" fill="#111"/>
+      </pattern>
+      <pattern id="p-brasil" width="40" height="40" patternUnits="userSpaceOnUse">
+        <rect width="40" height="40" fill="#fff"/><circle cx="0" cy="0" r="18" fill="none" stroke="#111" stroke-width="4.5"/><circle cx="40" cy="0" r="18" fill="none" stroke="#111" stroke-width="4.5"/><circle cx="0" cy="40" r="18" fill="none" stroke="#111" stroke-width="4.5"/><circle cx="40" cy="40" r="18" fill="none" stroke="#111" stroke-width="4.5"/><circle cx="20" cy="20" r="18" fill="none" stroke="#111" stroke-width="4.5"/>
+      </pattern>
+      <pattern id="p-bolivia" width="120" height="120" patternUnits="userSpaceOnUse">
+        <rect width="120" height="120" fill="#fff"/><g fill="none" stroke="#111" stroke-width="3"><ellipse cx="60" cy="60" rx="12" ry="8"/><ellipse cx="60" cy="60" rx="24" ry="17"/><ellipse cx="60" cy="60" rx="36" ry="27"/><ellipse cx="60" cy="60" rx="48" ry="38"/><ellipse cx="60" cy="60" rx="60" ry="50"/></g>
+      </pattern>
+      <pattern id="p-mexico" width="36" height="36" patternUnits="userSpaceOnUse">
+        <rect width="36" height="36" fill="#fff"/><path d="M0 18L18 0l18 18M0 36l18-18 18 18" fill="none" stroke="#111" stroke-width="7"/>
+      </pattern>
+      <pattern id="p-tablahuasi" width="40" height="40" patternUnits="userSpaceOnUse">
+        <rect width="40" height="40" fill="#fff"/><path d="M0 0a20 20 0 0 1 20 20A20 20 0 0 1 0 40zM40 0a20 20 0 0 0-20 20 20 20 0 0 0 20 20z" fill="#111"/>
+      </pattern>
+      <pattern id="p-cajamarca" width="50" height="50" patternUnits="userSpaceOnUse">
+        <rect width="50" height="50" fill="#fff"/><path d="M0 8c12 0 14 10 26 10s12-10 24-10M0 25c8-4 16 6 24 2s12-8 26-2M0 42c14 0 12-8 26-8s12 8 24 8" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+      </pattern>
+      <pattern id="p-pangoa" width="44" height="44" patternUnits="userSpaceOnUse">
+        <rect width="44" height="44" fill="#fff"/><path d="M0 0h22a22 22 0 0 1-22 22zM44 22a22 22 0 0 0-22 22h22zM22 22a11 11 0 0 1 22 0z" fill="#111"/>
+      </pattern>
+      <pattern id="p-kochere" width="48" height="48" patternUnits="userSpaceOnUse">
+        <rect width="48" height="48" fill="#fff"/><g fill="none" stroke="#111" stroke-width="1.4"><circle cx="24" cy="24" r="16"/><circle cx="0" cy="0" r="16"/><circle cx="48" cy="0" r="16"/><circle cx="0" cy="48" r="16"/><circle cx="48" cy="48" r="16"/><path d="M24 8L30 24 24 40 18 24z"/></g><circle cx="24" cy="24" r="1.8" fill="#111"/>
+      </pattern>
+      <pattern id="p-espresso" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+        <rect width="12" height="12" fill="#fff"/><rect width="12" height="4" fill="#111"/>
+      </pattern>
+      <pattern id="p-descafeinado" width="40" height="16" patternUnits="userSpaceOnUse">
+        <rect width="40" height="16" fill="#fff"/><path d="M0 8c5-6 15-6 20 0s15 6 20 0" fill="none" stroke="#111" stroke-width="2.6"/>
+      </pattern>
+    </defs>
+  </svg>
+
+  <!-- ============ Splash ============ -->
+  <div class="splash" data-splash aria-hidden="true">
+    <svg class="splash-logo"><use href="#logo" /></svg>
+    <p class="splash-line">Tostaduría · desde 2011</p>
+  </div>
+
+  <!-- Cursor -->
+  <div class="cursor" data-cursor aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-label" data-cursor-label>Ver</span></div>
+
+  <!-- ============ Nav ============ -->
+  <header class="nav" data-nav>
+    <a href="#top" class="nav-logo" aria-label="1451, inicio">
+      <svg><use href="#logo" /></svg>
+      <span>Tostaduría</span>
+    </a>
+    <nav class="nav-links" aria-label="Principal">
+      <a href="#origen">Origen</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#cafes">Cafés</a>
+      <a href="#voces">Voces</a>
+      <a href="#cafeterias">Cafeterías</a>
+    </nav>
+    <a href="#contacto" class="btn btn-lime nav-cta"><span>Pedir café</span></a>
+    <button class="nav-burger" data-burger aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <div class="mobile-menu" data-menu>
+    <a href="#origen">Origen</a>
+    <a href="#proceso">Proceso</a>
+    <a href="#cafes">Cafés</a>
+    <a href="#voces">Voces</a>
+    <a href="#cafeterias">Cafeterías</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+
+  <main id="main">
+
+    <!-- ============ Hero ============ -->
+    <section class="hero" id="top">
+      <div class="hero-media" data-parallax="0.18">
+        <img src="assets/img/hero.webp" alt="Cerezas de café maduras y verdes en la rama" fetchpriority="high" loading="eager" />
+      </div>
+      <div class="hero-shade"></div>
+      <div class="grain"></div>
+
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="kicker hero-kicker"><span class="pulse"></span> Tostaduría de especialidad · Desde 2011</p>
+          <h1 class="hero-title">
+            <span class="line"><span>Tostamos café.</span></span>
+            <span class="line"><span>Nos gusta <em>desde antes.</em></span></span>
+          </h1>
+          <p class="hero-sub">Quince orígenes, una sola obsesión: que cada taza cuente de dónde viene. Tostado en pequeños lotes, con fecha de tueste en cada bolsa.</p>
+          <div class="hero-actions">
+            <a href="#cafes" class="btn btn-lime" data-magnetic><span>Ver los 15 orígenes</span><i>→</i></a>
+            <a href="#voces" class="btn btn-ghost"><span>Escuchar a quienes lo toman</span></a>
+          </div>
+        </div>
+
+        <!-- Etiqueta real (recreada) flotando sobre la foto -->
+        <div class="hero-label-wrap" data-hero-tilt>
+          <div class="label label-hero">
+            <div class="label-left">
+              <svg class="label-logo"><use href="#logo" /></svg>
+              <p class="label-origin"><b>Brasil</b>Aguas Limpias</p>
+              <ul class="label-specs">
+                <li>Región: Aguas Limpias</li>
+                <li>Variedad: Yellow Catuai</li>
+                <li>Altura: 1.000 – 1.300 msnm</li>
+                <li>Proceso: Despulpado natural</li>
+                <li>Tostado por 1451</li>
+              </ul>
+              <span class="label-at">@tostaduría1451</span>
+            </div>
+            <svg class="label-pattern" preserveAspectRatio="none"><rect width="100%" height="100%" fill="url(#p-brasil)" /></svg>
+          </div>
+          <div class="badge" aria-hidden="true">
+            <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0" /></defs>
+              <text><textPath href="#circ">TOSTADO ESTA SEMANA · FECHA DE TUESTE EN CADA BOLSA · </textPath></text></svg>
+            <svg class="badge-logo"><use href="#logo" /></svg>
+          </div>
+        </div>
+      </div>
+
+      <dl class="hero-stats">
+        <div><dt>Orígenes</dt><dd>15</dd></div>
+        <div><dt>Países</dt><dd>10</dd></div>
+        <div><dt>Altura</dt><dd>700 – 2.250 <small>msnm</small></dd></div>
+        <div><dt>Tostando</dt><dd>desde 2011</dd></div>
+      </dl>
+      <a href="#origen" class="hero-scroll" aria-label="Bajar"><span></span></a>
+    </section>
+
+    <!-- ============ Marquee ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Guatemala</span><i>✺</i><span>Nicaragua</span><i>✺</i><span>Honduras</span><i>✺</i><span>Costa Rica</span><i>✺</i><span>Colombia</span><i>✺</i><span>Brasil</span><i>✺</i><span>Bolivia</span><i>✺</i><span>México</span><i>✺</i><span>Perú</span><i>✺</i><span>Etiopía</span><i>✺</i>
+        <span>Guatemala</span><i>✺</i><span>Nicaragua</span><i>✺</i><span>Honduras</span><i>✺</i><span>Costa Rica</span><i>✺</i><span>Colombia</span><i>✺</i><span>Brasil</span><i>✺</i><span>Bolivia</span><i>✺</i><span>México</span><i>✺</i><span>Perú</span><i>✺</i><span>Etiopía</span><i>✺</i>
+      </div>
+    </div>
+
+    <!-- ============ Manifiesto ============ -->
+    <section class="manifesto" id="origen">
+      <div class="container manifesto-grid">
+        <p class="kicker">(01) — Lo que creemos</p>
+        <p class="manifesto-text" data-fill>
+          El café es mucho más que una bebida: es <em>origen,</em> proceso, cultura y experiencia. Trabajamos cada grano con atención para resaltar su perfil y acercar el buen café a más personas, de forma <em>simple, honesta y consciente.</em>
+        </p>
+        <div class="manifesto-media">
+          <figure class="frame frame-tall reveal" data-parallax="-0.06">
+            <img src="assets/img/manos-cosecha.webp" alt="Manos sosteniendo cerezas de café recién cosechadas" loading="lazy" decoding="async" />
+          </figure>
+          <figure class="frame frame-small reveal">
+            <img src="assets/img/tostado.webp" alt="Granos de café recién tostados" loading="lazy" decoding="async" />
+            <figcaption>Lote tostado esta semana</figcaption>
+          </figure>
+        </div>
+        <div class="manifesto-foot reveal">
+          <p>Nos mueve la curiosidad, la calidad y el deseo de construir una cultura cafetera más cercana, donde cada taza tenga algo que contar.</p>
+          <a href="#proceso" class="link-arrow">Cómo lo hacemos <i>→</i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Proceso (firma: de la cereza a la taza) ============ -->
+    <section class="process" id="proceso">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker kicker-light">(02) — De la cereza a la taza</p>
+          <h2 class="h2">Cinco momentos.<br /><em>Ninguno sobra.</em></h2>
+        </header>
+      </div>
+      <div class="process-wrap container">
+        <div class="process-stage" data-stage>
+          <div class="process-frames">
+            <img class="is-active" src="assets/img/cerezas.webp" alt="Cerezas de café en la planta" loading="lazy" decoding="async" />
+            <img src="assets/img/lavado.webp" alt="Café recién despulpado en el beneficio" loading="lazy" decoding="async" />
+            <img src="assets/img/grano-verde.webp" alt="Grano verde de café en una mano" loading="lazy" decoding="async" />
+            <img src="assets/img/tostado-cuenco.webp" alt="Café recién tostado" loading="lazy" decoding="async" />
+            <img src="assets/img/taza-mesa.webp" alt="Taza de café filtrado sobre una mesa de madera" loading="lazy" decoding="async" />
+          </div>
+          <div class="process-counter"><span data-stage-num>01</span> / 05</div>
+          <div class="process-bar"><span data-stage-bar></span></div>
+        </div>
+        <ol class="process-steps">
+          <li class="step is-active" data-step="0">
+            <span class="step-num">01</span>
+            <h3>La cereza</h3>
+            <p>Todo empieza a 1.500 metros o más, cuando la cereza llega a su punto exacto de madurez. Ahí se decide la mitad del sabor.</p>
+            <img class="step-img" src="assets/img/cerezas.webp" alt="" aria-hidden="true" loading="lazy" />
+          </li>
+          <li class="step" data-step="1">
+            <span class="step-num">02</span>
+            <h3>El beneficio</h3>
+            <p>Lavado, natural o despulpado natural. Cada proceso deja una huella distinta: más limpio, más frutal, más dulce.</p>
+            <img class="step-img" src="assets/img/lavado.webp" alt="" aria-hidden="true" loading="lazy" />
+          </li>
+          <li class="step" data-step="2">
+            <span class="step-num">03</span>
+            <h3>El grano verde</h3>
+            <p>Elegimos lotes trazables de diez países. Catamos antes de comprar, y volvemos a catar cuando llegan.</p>
+            <img class="step-img" src="assets/img/grano-verde.webp" alt="" aria-hidden="true" loading="lazy" />
+          </li>
+          <li class="step" data-step="3">
+            <span class="step-num">04</span>
+            <h3>El tueste</h3>
+            <p>Perfiles pensados para cada origen, en lotes pequeños. Ni más oscuro de lo necesario, ni un minuto de más.</p>
+            <img class="step-img" src="assets/img/tostado-cuenco.webp" alt="" aria-hidden="true" loading="lazy" />
+          </li>
+          <li class="step" data-step="4">
+            <span class="step-num">05</span>
+            <h3>Tu taza</h3>
+            <p>Llega con fecha de tueste en la etiqueta, en grano o molido para tu método. Lo demás es tuyo.</p>
+            <img class="step-img" src="assets/img/taza-mesa.webp" alt="" aria-hidden="true" loading="lazy" />
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ Catálogo ============ -->
+    <section class="catalog" id="cafes">
+      <div class="container">
+        <header class="catalog-head">
+          <div class="reveal">
+            <p class="kicker">(03) — Catálogo 2026</p>
+            <h2 class="h2">Quince orígenes.<br /><em>Una misma firma.</em></h2>
+          </div>
+          <p class="catalog-intro reveal">Precios de venta al público por 250 g y 1 kg, más IVA. Pueden variar según disponibilidad y temporada. ¿Tienes una cafetería? <a href="#cafeterias">Mira los precios mayoristas</a>.</p>
+        </header>
+
+        <div class="filters" role="tablist" aria-label="Filtrar por región" data-filters>
+          <button class="is-active" data-filter="all" role="tab" aria-selected="true">Todos <sup>15</sup></button>
+          <button data-filter="centro" role="tab" aria-selected="false">Centroamérica <sup>5</sup></button>
+          <button data-filter="sur" role="tab" aria-selected="false">Sudamérica <sup>7</sup></button>
+          <button data-filter="africa" role="tab" aria-selected="false">África <sup>1</sup></button>
+          <button data-filter="especial" role="tab" aria-selected="false">Blend y descafeinado <sup>2</sup></button>
+        </div>
+
+        <div class="coffee-grid" data-grid>
+
+          <article class="coffee" data-region="centro">
+            <figure class="coffee-media">
+              <img src="assets/img/cerezas.webp" alt="Cerezas de café maduras" loading="lazy" decoding="async" />
+              <div class="label"><div class="label-left"><svg class="label-logo"><use href="#logo" /></svg><p class="label-origin"><b>Guatemala</b>Bourbon Fraijanes</p><span class="label-at">@tostaduría1451</span></div><svg class="label-pattern" preserveAspectRatio="none"><rect width="100%" height="100%" fill="url(#p-guatemala)" /></svg></div>
+              <span class="coffee-num">01</span>
+            </figure>
+            <div class="coffee-body">
+              <h3>Guatemala <span>/ Bourbon Fraijanes</span></h3>
+              <dl><div><dt>Variedad</dt><dd>Bourbon</dd></div><div><dt>Proceso</dt><dd>Lavado</dd></div><div><dt>Altura</dt><dd>1.500 – 1.600 msnm</dd></div><div class="notes"><dt>Notas</dt><dd>Manzana verde, chocolate, dulce, almendras</dd></div></dl>
+              <p class="price"><span>250 g <b>$12.000</b></span><span>1 kg <b>$32.000</b></span><small>+ IVA</small></p>
+            </div>
+          </article>
+
+          <article class="coffee" data-region="centro">
+            <figure class="coffee-media">
+              <img src="assets/img/tostado.webp" alt="Granos de café tostado" loading="lazy" decoding="async" />
+              <div class="label"><div class="label-left"><svg class="label-logo"><use href="#logo" /></svg><p class="label-origin"><b>Nicaragua</b>Rancho Alegre</p><span class="label-at">@tostaduría1451</span></div><svg class="label-pattern" preserveAspectRatio="none"><rect width="100%" height="100%" fill="url(#p-nicaragua)" /></svg></div>
+              <span class="coffee-num">02</span>
+            </figure>
+            <div class="coffee-body">
+              <h3>Nicaragua <span>/ Rancho Alegre</span></h3>
+              <dl><div><dt>Variedad</dt><dd>Catuai</dd></div><div><dt>Proceso</dt><dd>Lavado</dd></div><div><dt>Altura</dt><dd>1.200 – 1.500 msnm</dd></div><div class="notes"><dt>Notas</dt><dd>Chocolate, nueces</dd></div></dl>
+              <p class="price"><span>250 g <b>$12.000</b></span><span>1 kg <b>$32.000</b></span><small>+ IVA</small></p>
+            </div>
+          </article>
+
+          <article class="coffee" data-region="centro">
+            <figure class="coffee-media">
+              <img src="assets/img/manos-cosecha.webp" alt="Cosecha de cerezas de café a mano" loading="lazy" decoding="async" />
+              <div class="label"><div class="label-left"><svg class="label-logo"><use href="#logo" /></svg><p class="label-origin"><b>Honduras</b>Marcala</p><span class="label-at">@tostaduría1451</span></div><svg class="label-pattern" preserveAspectRatio="none"><rect width="100%" height="100%" fill="url(#p-honduras)" /></svg></div>
+              <span class="coffee-num">03</span>
+            </figure>
+            <div class="coffee-body">
+              <h3>Honduras <span>/ Marcala</span></h3>
+              <dl><div><dt>Variedad</dt><dd>Catuai, Bourbon rojo</dd></div><div><dt>Proceso</dt><dd>Lavado</dd></div><div><dt>Altura</dt><dd>1.500 – 1.750 msnm</dd></div><div class="notes"><dt>Notas</dt><dd>Chocolate, miel, panela, frutos rojos maduros</dd></div></dl>
+              <p class="price"><span>250 g <b>$12.000</b></span><span>1 kg <b>$32.000</b></span><small>+ IVA</small></p>
+            </div>
+          </article>
+
+          <article class="coffee" data-region="centro">
+            <figure class="coffee-media">
+              <img src="assets/img/cerezas-verdes.webp" alt="Cerezas verdes de café en la planta" loading="lazy" decoding="async" />
+              <div class="label"><div class="label-left"><svg class="label-logo"><use href="#logo" /></svg><p class="label-origin"><b>Costa Rica</b>Colibrí Tarrazú</p><span class="label-at">@tostaduría1451</span></div><svg class="label-pattern" preserveAspectRatio="none"><rect width="100%" height="100%" fill="url(#p-costarica)" /></svg></div>
+              <span class="coffee-num">04</span><span class="coffee-tag">Microlote</span>
+            </figure>
+            <div class="coffee-body">
+              <h3>Costa Rica <span>/ Colibrí Tarrazú</span></h3>
+              <dl><div><dt>Variedad</dt><dd>Caturra &amp; Catuai</dd></div><div><dt>Proceso</dt><dd>Lavado</dd></div><div><dt>Altura</dt><dd>1.500 msnm</dd></div><div class="notes"><dt>Notas</dt><dd>Achocolatadas y afrutadas</dd></div></dl>
+              <p class="price"><span>250 g <b>$14.000</b></span><span>1 kg <b>$45.000</b></span><small>+ IVA</small></p>
+            </div>
+          </article>
+
+          <article class="coffee" data-region="centro">
+            <figure class="coffee-media">
+              <img src="assets/img/espresso.webp" alt="Extracción de un espresso" loading="lazy" decoding="async" />
+              <div class="label"><div class="label-left"><svg class="label-logo"><use href="#logo" /></svg><p class="label-origin"><b>México</b>Diversas</p><span class="label-at">@tostaduría1451</span></div><svg class="label-pattern" preserveAspectRatio="none"><rect width="100%" height="100%" fill="url(#p-mexico)" /></svg></div>
+              <span class="coffee-num">05</span>
+            </figure>
+            <div class="coffee-body">
+              <h3>México <span>/ Diversas</span></h3>
+              <dl><div><dt>Variedad</dt><dd>Diversas</dd></div><div><dt>Proceso</dt><dd>Lavado</dd></div><div><dt>Altura</dt><dd>700 – 900 msnm</dd></div><div class="notes"><dt>Notas</dt><dd>Caramelo, chocolate y acidez cítrica</dd></div></dl>
+              <p class="price"><span>250 g <b>$12.000</b></span><span>1 kg <b>$32.000</b></span><small>+ IVA</small></p>
+            </div>
+          </article>
+
+          <article class="coffee" data-region="sur">
+            <figure class="coffee-media">
+              <img src="assets/img/finca.webp" alt="Cafetales en la montaña" loading="lazy" decoding="async" />
+              <div class="label"><div class="label-left"><svg class="label-logo"><use href="#logo" /></svg><p class="label-origin"><b>Colombia</b>Huila</p><span class="label-at">@tostaduría1451</span></div><svg class="label-pattern" preserveAspectRatio="none"><rect width="100%" height="100%" fill="url(#p-huila)" /></svg></div>
+              <span class="coffee-num">06</span>
+            </figure>
+            <div class="coffee-body">
+              <h3>Colombia <span>/ Huila</span></h3>
+              <dl><div><dt>Variedad</dt><dd>Caturra</dd></div><div><dt>Proceso</dt><dd>Lavado</dd></div><div><dt>Altura</dt><dd>1.600 msnm</dd></div><div class="notes"><dt>Notas</dt><dd>Naranja, durazno y nuez</dd></div></dl>
+              <p class="price"><span>250 g <b>$12.000</b></span><span>1 kg <b>$32.000</b></span><small>+ IVA</small></p>
+            </div>
+          </article>
+
+          <article class="coffee" data-region="sur">
+            <figure class="coffee-media">
+              <img src="assets/img/latte.webp" alt="Latte art servido en taza blanca" loading="lazy" decoding="async" />
+              <div class="label"><div class="label-left"><svg class="label-logo"><use href="#logo" /></svg><p class="label-origin"><b>Colombia</b>Arábica</p><span class="label-at">@tostaduría1451</span></div><svg class="label-pattern" preserveAspectRatio="none"><rect width="100%" height="100%" fill="url(#p-arabica)" /></svg></div>
+              <span class="coffee-num">07</span>
+            </figure>
+            <div class="coffee-body">
+              <h3>Colombia <span>/ Arábica</span></h3>
+              <dl><div><dt>Variedad</dt><dd>Castillo – Caturra</dd></div><div><dt>Proceso</dt><dd>Lavado</dd></div><div><dt>Altura</dt><dd>1.500 msnm</dd></div><div class="notes"><dt>Notas</dt><dd>Caramelo, naranja, chocolate, hibiscus</dd></div></dl>
+              <p class="price"><span>250 g <b>$12.000</b></span><span>1 kg <b>$32.000</b></span><small>+ IVA</small></p>
+            </div>
+          </article>
+
+          <article class="coffee" data-region="sur">
+            <figure class="coffee-media">
+              <img src="assets/img/grano-verde.webp" alt="Grano verde de café" loading="lazy" decoding="async" />
+              <div class="label"><div class="label-left"><svg class="label-logo"><use href="#logo" /></svg><p class="label-origin"><b>Brasil</b>Aguas Limpias</p><span class="label-at">@tostaduría1451</span></div><svg class="label-pattern" preserveAspectRatio="none"><rect width="100%" height="100%" fill="url(#p-brasil)" /></svg></div>
+              <span class="coffee-num">08</span>
+            </figure>
+            <div class="coffee-body">
+              <h3>Brasil <span>/ Aguas Limpias</span></h3>
+              <dl><div><dt>Variedad</dt><dd>Yellow Catuai</dd></div><div><dt>Proceso</dt><dd>Despulpado natural</dd></div><div><dt>Altura</dt><dd>1.000 – 1.300 msnm</dd></div><div class="notes"><dt>Notas</dt><dd>Frutales, sabor residual achocolatado</dd></div></dl>
+              <p class="price"><span>250 g <b>$12.000</b></span><span>1 kg <b>$32.000</b></span><small>+ IVA</small></p>
+            </div>
+          </article>
+
+          <article class="coffee" data-region="sur">
+            <figure class="coffee-media">
+              <img src="assets/img/chemex.webp" alt="Preparación de café en Chemex" loading="lazy" decoding="async" />
+              <div class="label"><div class="label-left"><svg class="label-logo"><use href="#logo" /></svg><p class="label-origin"><b>Bolivia</b>Yungas</p><span class="label-at">@tostaduría1451</span></div><svg class="label-pattern" preserveAspectRatio="none"><rect width="100%" height="100%" fill="url(#p-bolivia)" /></svg></div>
+              <span class="coffee-num">09</span>
+            </figure>
+            <div class="coffee-body">
+              <h3>Bolivia <span>/ Yungas</span></h3>
+              <dl><div><dt>Variedad</dt><dd>Typica &amp; Caturra</dd></div><div><dt>Proceso</dt><dd>Lavado</dd></div><div><dt>Altura</dt><dd>1.500 – 2.000 msnm</dd></div><div class="notes"><dt>Notas</dt><dd>Limón, naranja confitada, chocolate, caramelo</dd></div></dl>
+              <p class="price"><span>250 g <b>$12.000</b></span><span>1 kg <b>$32.000</b></span><small>+ IVA</small></p>
+            </div>
+          </article>
+
+          <article class="coffee" data-region="sur">
+            <figure class="coffee-media">
+              <img src="assets/img/lavado.webp" alt="Café en el proceso de beneficio" loading="lazy" decoding="async" />
+              <div class="label"><div class="label-left"><svg class="label-logo"><use href="#logo" /></svg><p class="label-origin"><b>Perú</b>Tablahuasi</p><span class="label-at">@tostaduría1451</span></div><svg class="label-pattern" preserveAspectRatio="none"><rect width="100%" height="100%" fill="url(#p-tablahuasi)" /></svg></div>
+              <span class="coffee-num">10</span><span class="coffee-tag">Altura</span>
+            </figure>
+            <div class="coffee-body">
+              <h3>Perú <span>/ Tablahuasi</span></h3>
+              <dl><div><dt>Variedad</dt><dd>Bourbon</dd></div><div><dt>Proceso</dt><dd>Lavado</dd></div><div><dt>Altura</dt><dd>1.900 – 2.100 msnm</dd></div><div class="notes"><dt>Notas</dt><dd>Consultar el lote disponible</dd></div></dl>
+              <p class="price"><span>250 g <b>$12.000</b></span><span>1 kg <b>$32.000</b></span><small>+ IVA</small></p>
+            </div>
+          </article>
+
+          <article class="coffee" data-region="sur">
+            <figure class="coffee-media">
+              <img src="assets/img/pourover.webp" alt="Preparación de café filtrado" loading="lazy" decoding="async" />
+              <div class="label"><div class="label-left"><svg class="label-logo"><use href="#logo" /></svg><p class="label-origin"><b>Perú</b>Cajamarca</p><span class="label-at">@tostaduría1451</span></div><svg class="label-pattern" preserveAspectRatio="none"><rect width="100%" height="100%" fill="url(#p-cajamarca)" /></svg></div>
+              <span class="coffee-num">11</span>
+            </figure>
+            <div class="coffee-body">
+              <h3>Perú <span>/ Cajamarca</span></h3>
+              <dl><div><dt>Variedad</dt><dd>Typica &amp; Caturra</dd></div><div><dt>Proceso</dt><dd>Lavado</dd></div><div><dt>Altura</dt><dd>1.432 msnm</dd></div><div class="notes"><dt>Notas</dt><dd>Frutas frescas, malta</dd></div></dl>
+              <p class="price"><span>250 g <b>$12.000</b></span><span>1 kg <b>$32.000</b></span><small>+ IVA</small></p>
+            </div>
+          </article>
+
+          <article class="coffee" data-region="sur">
+            <figure class="coffee-media">
+              <img src="assets/img/hervidor.webp" alt="Barista vertiendo agua con hervidor de cuello de cisne" loading="lazy" decoding="async" />
+              <div class="label"><div class="label-left"><svg class="label-logo"><use href="#logo" /></svg><p class="label-origin"><b>Perú</b>Pangoa</p><span class="label-at">@tostaduría1451</span></div><svg class="label-pattern" preserveAspectRatio="none"><rect width="100%" height="100%" fill="url(#p-pangoa)" /></svg></div>
+              <span class="coffee-num">12</span>
+            </figure>
+            <div class="coffee-body">
+              <h3>Perú <span>/ Pangoa</span></h3>
+              <dl><div><dt>Variedad</dt><dd>Typica – Caturra – Catuai</dd></div><div><dt>Proceso</dt><dd>Lavado</dd></div><div><dt>Altura</dt><dd>1.500 msnm</dd></div><div class="notes"><dt>Notas</dt><dd>Caramelo, naranja, chocolate, acidez cítrica</dd></div></dl>
+              <p class="price"><span>250 g <b>$12.000</b></span><span>1 kg <b>$32.000</b></span><small>+ IVA</small></p>
+            </div>
+          </article>
+
+          <article class="coffee" data-region="africa">
+            <figure class="coffee-media">
+              <img src="assets/img/latte-corazon.webp" alt="Café con latte art en forma de corazón" loading="lazy" decoding="async" />
+              <div class="label"><div class="label-left"><svg class="label-logo"><use href="#logo" /></svg><p class="label-origin"><b>Etiopía</b>Kochere</p><span class="label-at">@tostaduría1451</span></div><svg class="label-pattern" preserveAspectRatio="none"><rect width="100%" height="100%" fill="url(#p-kochere)" /></svg></div>
+              <span class="coffee-num">13</span><span class="coffee-tag">Microlote</span>
+            </figure>
+            <div class="coffee-body">
+              <h3>Etiopía <span>/ Kochere</span></h3>
+              <dl><div><dt>Variedad</dt><dd>Heirloom wild</dd></div><div><dt>Proceso</dt><dd>Lavado</dd></div><div><dt>Altura</dt><dd>1.900 – 2.250 msnm</dd></div><div class="notes"><dt>Notas</dt><dd>Durazno blanco</dd></div></dl>
+              <p class="price"><span>250 g <b>$14.000</b></span><span>1 kg <b>$45.000</b></span><small>+ IVA</small></p>
+            </div>
+          </article>
+
+          <article class="coffee" data-region="especial">
+            <figure class="coffee-media">
+              <img src="assets/img/tostado-cuenco.webp" alt="Café tostado en un cuenco de madera" loading="lazy" decoding="async" />
+              <div class="label"><div class="label-left"><svg class="label-logo"><use href="#logo" /></svg><p class="label-origin"><b>Espresso</b>Blend 80/20</p><span class="label-at">@tostaduría1451</span></div><svg class="label-pattern" preserveAspectRatio="none"><rect width="100%" height="100%" fill="url(#p-espresso)" /></svg></div>
+              <span class="coffee-num">14</span><span class="coffee-tag">Para espresso</span>
+            </figure>
+            <div class="coffee-body">
+              <h3>Espresso <span>/ Blend 80/20</span></h3>
+              <dl><div><dt>Variedad</dt><dd>100% arábica</dd></div><div><dt>Proceso</dt><dd>—</dd></div><div><dt>Altura</dt><dd>—</dd></div><div class="notes"><dt>Notas</dt><dd>Caramelo, chocolate, nueces</dd></div></dl>
+              <p class="price"><span>250 g <b>$12.000</b></span><span>1 kg <b>$32.000</b></span><small>+ IVA</small></p>
+            </div>
+          </article>
+
+          <article class="coffee" data-region="especial">
+            <figure class="coffee-media">
+              <img src="assets/img/manana.webp" alt="Taza de café por la mañana" loading="lazy" decoding="async" />
+              <div class="label"><div class="label-left"><svg class="label-logo"><use href="#logo" /></svg><p class="label-origin"><b>Colombia</b>Descafeinado</p><span class="label-at">@tostaduría1451</span></div><svg class="label-pattern" preserveAspectRatio="none"><rect width="100%" height="100%" fill="url(#p-descafeinado)" /></svg></div>
+              <span class="coffee-num">15</span><span class="coffee-tag">Swiss Water</span>
+            </figure>
+            <div class="coffee-body">
+              <h3>Colombia <span>/ Descafeinado</span></h3>
+              <dl><div><dt>Variedad</dt><dd>Caturra, Mundo Novo</dd></div><div><dt>Proceso</dt><dd>Swiss Water</dd></div><div><dt>Altura</dt><dd>1.750 msnm</dd></div><div class="notes"><dt>Notas</dt><dd>Todo el sabor, sin cafeína</dd></div></dl>
+              <p class="price"><span>250 g <b>$12.000</b></span><span>1 kg <b>$32.000</b></span><small>+ IVA</small></p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Cifras ============ -->
+    <section class="figures">
+      <div class="container figures-grid">
+        <div class="fig reveal"><span class="fig-num" data-count="2011" data-plain>2011</span><p>El año en que encendimos el tostador por primera vez.</p></div>
+        <div class="fig reveal"><span class="fig-num"><span data-count="15">15</span></span><p>Orígenes en catálogo, de Centroamérica a Etiopía.</p></div>
+        <div class="fig reveal"><span class="fig-num"><span data-count="2250">2.250</span><small>m</small></span><p>Altura máxima de nuestras fincas, en Kochere.</p></div>
+        <div class="fig reveal"><span class="fig-num"><span data-count="6">6</span><small>kg</small></span><p>Desde esa cantidad al mes accedes a precio mayorista.</p></div>
+      </div>
+    </section>
+
+    <!-- ============ Testimonios en video ============ -->
+    <section class="voices" id="voces">
+      <div class="container">
+        <header class="voices-head">
+          <div class="reveal">
+            <p class="kicker kicker-light">(04) — Voces 1451</p>
+            <h2 class="h2">Lo dicen mejor<br /><em>quienes lo toman.</em></h2>
+          </div>
+          <p class="voices-intro reveal">Tres historias, tres tazas. Dale a reproducir.</p>
+        </header>
+
+        <!--
+          TESTIMONIOS EN VIDEO
+          Hoy son recreaciones animadas. Para poner un video real:
+          1) Sube el archivo a assets/video/ (por ejemplo assets/video/testimonio-1.mp4, vertical 9:16).
+          2) Añade data-video="assets/video/testimonio-1.mp4" al <article> correspondiente.
+          3) Cambia el nombre, el rol y la cita. Borra la etiqueta <span class="reel-tag">.
+        -->
+        <div class="reels">
+          <article class="reel" data-reel="0" data-video="" tabindex="0" role="button" aria-label="Reproducir testimonio de Camila, cafetería de barrio">
+            <div class="reel-media">
+              <img src="assets/img/barista-taza.webp" alt="" loading="lazy" decoding="async" />
+              <img src="assets/img/cafeteria.webp" alt="" loading="lazy" decoding="async" />
+            </div>
+            <span class="reel-tag">Recreación</span>
+            <span class="reel-time">0:24</span>
+            <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></span>
+            <div class="reel-info">
+              <blockquote>“Mis clientes preguntan por el café antes que por la torta.”</blockquote>
+              <p><b>Camila R.</b> Dueña de cafetería de barrio</p>
+            </div>
+          </article>
+
+          <article class="reel" data-reel="1" data-video="" tabindex="0" role="button" aria-label="Reproducir testimonio de Tomás, suscriptor">
+            <div class="reel-media">
+              <img src="assets/img/manana.webp" alt="" loading="lazy" decoding="async" />
+              <img src="assets/img/chemex.webp" alt="" loading="lazy" decoding="async" />
+            </div>
+            <span class="reel-tag">Recreación</span>
+            <span class="reel-time">0:21</span>
+            <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></span>
+            <div class="reel-info">
+              <blockquote>“Abrí la bolsa del Huila y la cocina entera olía a naranja.”</blockquote>
+              <p><b>Tomás A.</b> Toma 1451 en casa desde 2023</p>
+            </div>
+          </article>
+
+          <article class="reel" data-reel="2" data-video="" tabindex="0" role="button" aria-label="Reproducir testimonio de Valentina, barista">
+            <div class="reel-media">
+              <img src="assets/img/hervidor.webp" alt="" loading="lazy" decoding="async" />
+              <img src="assets/img/latte-corazon.webp" alt="" loading="lazy" decoding="async" />
+            </div>
+            <span class="reel-tag">Recreación</span>
+            <span class="reel-time">0:23</span>
+            <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></span>
+            <div class="reel-info">
+              <blockquote>“El blend 80/20 es constante. Lo calibro el lunes y se porta toda la semana.”</blockquote>
+              <p><b>Valentina S.</b> Barista</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Player (modal) -->
+    <dialog class="player" data-player aria-label="Testimonio en video">
+      <div class="player-stage" data-player-stage>
+        <div class="player-scenes" data-player-scenes></div>
+        <div class="player-shade"></div>
+        <div class="player-top">
+          <div class="player-bars" data-player-bars></div>
+          <div class="player-who"><svg class="player-logo"><use href="#logo" /></svg><div><b data-player-name></b><span data-player-role></span></div></div>
+        </div>
+        <p class="player-sub" data-player-sub aria-live="polite"></p>
+        <div class="player-controls">
+          <button class="player-btn" data-player-toggle aria-label="Pausar"><svg viewBox="0 0 24 24" class="i-pause"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><svg viewBox="0 0 24 24" class="i-play"><path d="M8 5v14l11-7z"/></svg></button>
+          <div class="player-track" data-player-track><span data-player-progress></span></div>
+          <span class="player-clock" data-player-clock>0:00</span>
+        </div>
+        <button class="player-close" data-player-close aria-label="Cerrar">×</button>
+      </div>
+    </dialog>
+
+    <!-- ============ Para casa / Para cafeterías ============ -->
+    <section class="trade" id="cafeterias">
+      <div class="container trade-grid">
+        <article class="trade-card trade-home reveal">
+          <img src="assets/img/chemex.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+          <div class="trade-body">
+            <p class="kicker kicker-light">Para tu casa</p>
+            <h3>En grano o molido<br /><em>para tu método.</em></h3>
+            <ul class="trade-list">
+              <li><span>250 g</span><b>desde $12.000 + IVA</b></li>
+              <li><span>1 kg</span><b>desde $32.000 + IVA</b></li>
+              <li><span>Molienda</span><b>Espresso · Moka · V60 · Prensa</b></li>
+            </ul>
+            <a href="#contacto" class="btn btn-lime"><span>Hacer un pedido</span><i>→</i></a>
+          </div>
+        </article>
+        <article class="trade-card trade-pro reveal">
+          <img src="assets/img/cafeteria.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+          <div class="trade-body">
+            <p class="kicker kicker-light">Para tu cafetería</p>
+            <h3>Precio mayorista<br /><em>desde 6 kg al mes.</em></h3>
+            <ul class="trade-list">
+              <li><span>250 g</span><b>$11.000 + IVA</b></li>
+              <li><span>1 kg</span><b>$24.000 + IVA</b></li>
+              <li><span>Incluye</span><b>Asesoría de perfil y calibración</b></li>
+            </ul>
+            <a href="#contacto" class="btn btn-cream"><span>Hablar con nosotros</span><i>→</i></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ Contacto ============ -->
+    <section class="contact" id="contacto">
+      <div class="contact-media" data-parallax="0.1"><img src="assets/img/finca.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" /></div>
+      <div class="contact-shade"></div>
+      <div class="container contact-inner">
+        <p class="kicker kicker-light reveal">(05) — Hablemos</p>
+        <h2 class="contact-title reveal">¿Qué vas a tomar<br /><em>mañana?</em></h2>
+        <div class="contact-actions reveal">
+          <!-- WHATSAPP: pon tu número tras wa.me/ (ej. https://wa.me/56912345678) -->
+          <a href="https://wa.me/" class="btn btn-lime btn-lg" target="_blank" rel="noopener" data-magnetic><span>Escribir por WhatsApp</span><i>→</i></a>
+          <!-- CORREO: pon tu correo en href="mailto:..." y en el texto -->
+          <a href="mailto:" class="contact-mail">tucorreo@dominio.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <svg class="footer-logo" aria-label="1451"><use href="#logo" /></svg>
+        <p>Tostamos café de especialidad desde el 2011.<br />Nos gusta desde antes.</p>
+      </div>
+      <nav class="footer-col" aria-label="Secciones">
+        <h4>Explorar</h4>
+        <a href="#origen">Origen</a><a href="#proceso">Proceso</a><a href="#cafes">Catálogo</a><a href="#voces">Voces</a><a href="#cafeterias">Cafeterías</a>
+      </nav>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <a href="mailto:">tucorreo@dominio.com</a>
+        <a href="https://www.instagram.com/tostaduria1451/" target="_blank" rel="noopener">@tostaduría1451</a>
+        <a href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div class="container footer-base">
+      <p>© <span data-year>2026</span> Tostaduría 1451. Precios más IVA, sujetos a disponibilidad.</p>
+      <p class="footer-credits">Fotografías bajo Creative Commons. <a href="creditos.html">Créditos fotográficos →</a></p>
+    </div>
+    <div class="footer-mega" aria-hidden="true">1451</div>
+  </footer>
+
+  <script defer src="lib/gsap.min.js"></script>
+  <script defer src="lib/ScrollTrigger.min.js"></script>
+  <script defer src="lib/manifest.js?v=20261129"></script>
+  <script defer src="main.js?v=20261129"></script>
+</body>
+</html>
